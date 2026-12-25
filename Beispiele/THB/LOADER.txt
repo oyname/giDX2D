@@ -1,0 +1,7 @@
+load = GFX_DATA/typ_1.bmp,64,64,72,NOR;
+load = GFX_DATA/spark.bmp,32,32,1,TEX;
+load = GFX_DATA/typ_2.bmp,107,80,10,NOR;
+load = GFX_DATA/temp.bmp,32,32,72,NOR;
+load = GFX_DATA/powr.bmp,64,64,72,NOR;
+load = GFX_DATA/player.bmp,100,100,15,NOR;
+load = GFX_DATA/blaze.bmp,32,32,8,TEX;

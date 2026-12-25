@@ -1,0 +1,32 @@
+# Build-Ordner (CMake)
+build/
+out/
+cmake-build-*/
+CMakeUserPresets.json
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+ipch/
+
+# Erzeugte Dateien
+*.obj
+*.lib
+*.exe
+*.dll
+*.exp
+*.pdb
+*.ilk
+*.idb
+*.pch
+*.res
+*.tlog
+*.recipe
+*.log
+
+# Windows
+Thumbs.db
+desktop.ini

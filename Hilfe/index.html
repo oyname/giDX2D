@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>giDX² Dokumentation</title>
+<style>
+:root{--ink:#1c1c1e;--soft:#5c5c63;--line:#dcdce0;--panel:#f5f5f7;--red:#b9161f}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.55 Arial,Helvetica,sans-serif;display:grid;grid-template-columns:260px minmax(0,1fr)}
+nav{position:sticky;top:0;height:100vh;overflow-y:auto;padding:16px 20px 32px;border-right:1px solid var(--line)}
+nav img{display:block;max-width:100%;height:auto;margin-bottom:12px}
+nav .lang{display:flex;gap:6px;margin:0 0 16px;font-size:14px}
+.lang a,.lang b{padding:4px 10px;border:1px solid var(--line);border-radius:6px}
+.lang b{background:var(--red);border-color:var(--red);color:#fff}
+nav h2{font-size:14px;margin:20px 0 4px;color:var(--soft)}
+nav ul{list-style:none;margin:0;padding:0}
+nav a{display:block;padding:3px 0;color:var(--ink);text-decoration:none}
+nav .fn a{font:14px/1.5 Consolas,monospace}
+nav a:hover{color:var(--red);text-decoration:underline}
+main{padding:32px 40px 80px;max-width:900px}
+h1{font-size:30px;margin:0 0 8px}
+section>h2{font-size:24px;margin:48px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--red)}
+h1+section>h2{margin-top:24px}
+h3{font-size:18px;margin:32px 0 8px}
+article h3{font-family:Consolas,monospace;font-size:19px}
+p{margin:8px 0;max-width:70ch}
+a{color:var(--red)}
+a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+code{font-family:Consolas,monospace;font-size:.95em}
+pre{margin:10px 0;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow-x:auto;font-size:14px;line-height:1.5}
+article>pre{white-space:pre-wrap}
+.k,.p{color:#0033b3}.s{color:#8a3b00}.c{color:#2f6f3a}
+table{border-collapse:collapse;margin:10px 0;width:100%}
+th,td{text-align:left;vertical-align:top;padding:6px 12px 6px 0;border-bottom:1px solid var(--line)}
+th{font-weight:normal;white-space:nowrap;width:150px}
+.note{background:#fff6e0;border:1px solid #ecd9a4;border-radius:6px;padding:8px 12px}
+@media(max-width:800px){body{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}nav .fn{columns:2}main{padding:20px 16px 60px}th{width:auto}}
+@media print{body{display:block}nav{display:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Inhalt">
+<img src="bilder/gidx.jpg" width="235" height="90" alt="giDX²">
+<p class="lang"><b lang="de" aria-current="page">Deutsch</b><a href="en.html" lang="en" hreflang="en">English</a></p>
+<ul><li><a href="#uebersicht">Was ist giDX²</a></li><li><a href="#einrichten">Einrichten</a></li><li><a href="#grundlagen">Grundlagen</a></li><li><a href="#tutorial">Tutorial</a></li><li><a href="#beispiele">Beispielspiele</a></li></ul><h2>Allgemein</h2><ul class="fn"><li><a href="#graphic">graphic</a></li><li><a href="#iswindow">iswindow</a></li><li><a href="#apptitle">apptitle</a></li><li><a href="#gethwnd">gethwnd</a></li></ul><h2>Bilder</h2><ul class="fn"><li><a href="#loadimage">loadimage</a></li><li><a href="#loadanimimage">loadanimimage</a></li><li><a href="#createimage">createimage</a></li><li><a href="#copyimage">copyimage</a></li><li><a href="#copyrect">copyrect</a></li><li><a href="#freeimage">freeimage</a></li><li><a href="#imagewidth">imagewidth</a></li><li><a href="#imageheight">imageheight</a></li><li><a href="#getmode">getmode</a></li></ul><h2>Zeichnen</h2><ul class="fn"><li><a href="#cls">cls</a></li><li><a href="#flip">flip</a></li><li><a href="#drawimage">drawimage</a></li><li><a href="#drawanimimage">drawanimimage</a></li><li><a href="#drawrect">drawrect</a></li><li><a href="#colorkey">colorkey</a></li><li><a href="#color">color</a></li></ul><h2>Text</h2><ul class="fn"><li><a href="#print">print</a></li><li><a href="#createfont">createfont</a></li><li><a href="#setfont">setfont</a></li><li><a href="#fontcolor">fontcolor</a></li></ul><h2>Einzelne Pixel</h2><ul class="fn"><li><a href="#getbackbuffer">getbackbuffer</a></li><li><a href="#lockbuffer">lockbuffer</a></li><li><a href="#unlockbuffer">unlockbuffer</a></li><li><a href="#setpixel">setpixel</a></li><li><a href="#getpixel">getpixel</a></li><li><a href="#getred">getred</a></li><li><a href="#getgreen">getgreen</a></li><li><a href="#getblue">getblue</a></li></ul><h2>Kollision</h2><ul class="fn"><li><a href="#collision">collision</a></li><li><a href="#collisionrect">collisionrect</a></li></ul><h2>Eingabe</h2><ul class="fn"><li><a href="#statkey">statkey</a></li><li><a href="#keydown">keydown</a></li><li><a href="#keyhit">keyhit</a></li><li><a href="#waitkey">waitkey</a></li><li><a href="#statmouse">statmouse</a></li><li><a href="#getmousex">getmousex</a></li><li><a href="#getmousey">getmousey</a></li><li><a href="#mousedown">mousedown</a></li></ul><h2>Sound</h2><ul class="fn"><li><a href="#loadsound">loadsound</a></li><li><a href="#play">play</a></li><li><a href="#stop">stop</a></li><li><a href="#balance">balance</a></li><li><a href="#frequency">frequency</a></li><li><a href="#freesound">freesound</a></li></ul><h2>Info</h2><ul><li><a href="#lizenz">Lizenz und Hinweis</a></li></ul>
+</nav>
+<main>
+<h1>giDX² Dokumentation</h1>
+
+<section id="uebersicht"><h2>Was ist giDX²</h2>
+<p>giDX² ist eine kleine 2D-Engine für C++ unter Windows. Sie übernimmt Fenster, Grafik, Eingabe und Sound, damit du dich um dein Spiel kümmern kannst. Im Hintergrund arbeitet DirectX 7, davon musst du nichts wissen.</p>
+<ul><li>Fenster oder Vollbild mit einem Befehl</li><li>Bilder und Bildstreifen laden und zeichnen</li><li>Pixelgenaue Kollision</li><li>Tastatur, Maus und Sound</li><li>Bilder und Sounds werden selbst verwaltet und freigegeben</li></ul>
+</section>
+<section id="einrichten"><h2>Einrichten</h2>
+<p>Du brauchst Visual Studio mit der Workload „Desktopentwicklung mit C++“. Getestet ist Visual Studio 2022. Das alte DirectX-7-SDK ist nicht nötig.</p>
+<p>Lege den Ordner <code>giDX2D</code> in dein Projekt, daneben deine <code>main.cpp</code> und diese <code>CMakeLists.txt</code>:</p>
+<pre><code>cmake_minimum_required(VERSION 3.20)
+project(MeinSpiel LANGUAGES CXX)
+
+add_subdirectory(giDX2D)
+add_executable(MeinSpiel WIN32 main.cpp)
+target_link_libraries(MeinSpiel gidx2d)</code></pre>
+<p>Gebaut wird in der Eingabeaufforderung von Visual Studio:</p>
+<pre><code>cmake -A Win32 -B build
+cmake --build build --config Release</code></pre>
+<p class="note"><b>Hinweis:</b> Es geht nur 32-Bit (<code>Win32</code>), weil es Direct3D 7 in Windows nur so gibt. Bilder und Sounds sucht das Programm in dem Ordner, aus dem es gestartet wird.</p>
+</section>
+<section id="grundlagen"><h2>Grundlagen</h2>
+<h3>Aufbau eines Programms</h3>
+<p>Jedes Programm beginnt mit <code>int main()</code> und bindet <code>gidx.h</code> ein. Zuerst startet <a href="#graphic"><code>graphic()</code></a> die Engine, danach läuft eine Schleife, bis das Fenster geschlossen wird. Am Ende steht immer <code>return (GXRETURN);</code>.</p>
+<h3>Backbuffer</h3>
+<p>Gezeichnet wird in ein unsichtbares Bild, den Backbuffer. Erst <a href="#flip"><code>flip()</code></a> bringt es auf den Monitor. So flimmert nichts.</p>
+<h3>Rückgabewerte</h3>
+<p>Befehle, die einen Fehler melden können, geben <b>0</b> zurück, wenn alles geklappt hat.</p>
+<h3>Texte und Dateinamen</h3>
+<p>Texte bekommen ein <code>L</code> vor den Anführungszeichen, zum Beispiel <code>L"bild1.bmp"</code>.</p>
+<h3 id="speicher">Speicherort von Bildern</h3>
+<table><tr><th scope="row"><code>GXVIDEOMEMORY</code></th><td>Speicher der Grafikkarte. Das ist der Standard.</td></tr>
+<tr><th scope="row"><code>GXSYSTEMMEMORY</code></th><td>Arbeitsspeicher. Gut für Bilder, die oft mit <a href="#setpixel"><code>setpixel()</code></a> geändert werden.</td></tr>
+<tr><th scope="row"><code>GXTEXTURE</code></th><td>Als Textur. Nur damit wirkt die Deckkraft <code>alpha</code>.</td></tr></table>
+</section>
+<section id="tutorial"><h2>Tutorial</h2>
+<h3>1. Ein Fenster öffnen</h3><p>Dieses Programm öffnet ein Fenster und läuft, bis du ESC drückst oder es schließt.</p><pre><code><span class="p">#include</span> <span class="s">&lt;gidx.h&gt;</span>
+
+<span class="k">int</span> main()
+{
+    <span class="c">// GXDEBUG = Fenster, GXFULLSCREEN = Vollbild</span>
+    <span class="k">if</span> (graphic(800, 600, 32, GXDEBUG) != 0)
+        <span class="k">return</span> (GXRETURN);
+
+    <span class="c">// Läuft, bis das Fenster geschlossen wird</span>
+    <span class="k">while</span> (iswindow())
+    {
+        <span class="c">// Tastatur abfragen, ESC beendet</span>
+        statkey();
+        <span class="k">if</span> (keyhit(DIK_ESCAPE))
+            <span class="k">break</span>;
+
+        cls();
+        flip(GXFLIP_WAIT);
+    }
+
+    <span class="c">// Wichtig: beim Verlassen immer GXRETURN zurückgeben</span>
+    <span class="k">return</span> (GXRETURN);
+}</code></pre>
+<h3>2. Bilder laden und zeichnen</h3><p>giDX² lädt Bilder im BMP-Format. Der Zeiger <code>LPIMAGE</code> steht danach für das Bild.</p><pre><code><span class="p">#include</span> <span class="s">&lt;gidx.h&gt;</span>
+
+<span class="k">int</span> main()
+{
+    LPIMAGE bild1;
+    LPIMAGE bild2;
+
+    <span class="k">if</span> (graphic(800, 600, 32, GXDEBUG) != 0)
+        <span class="k">return</span> (GXRETURN);
+
+    <span class="c">// Bilder laden, 0 = alles in Ordnung</span>
+    <span class="k">if</span> (loadimage(<span class="s">L"bild1.bmp"</span>, &amp;bild1) != 0 || loadimage(<span class="s">L"bild2.bmp"</span>, &amp;bild2) != 0)
+        <span class="k">return</span> (GXRETURN);
+
+    <span class="k">while</span> (iswindow())
+    {
+        statkey();
+        <span class="k">if</span> (keyhit(DIK_ESCAPE))
+            <span class="k">break</span>;
+
+        <span class="c">// Backbuffer löschen, dann die Bilder hineinzeichnen</span>
+        cls();
+        drawimage(384, 284, bild1, GXCLIPPING);
+        drawimage(384, 50, bild2, GXCLIPPING);
+
+        <span class="c">// Das fertige Bild auf den Monitor bringen</span>
+        flip(GXFLIP_WAIT);
+    }
+
+    <span class="k">return</span> (GXRETURN);
+}</code></pre>
+<h3>3. Ein Bild bewegen</h3><p>Die Pfeiltasten verändern die Position des zweiten Bildes.</p><pre><code><span class="p">#include</span> <span class="s">&lt;gidx.h&gt;</span>
+
+<span class="k">int</span> main()
+{
+    LPIMAGE bild1;
+    LPIMAGE bild2;
+    <span class="k">int</span> x = 384;
+    <span class="k">int</span> y = 50;
+
+    <span class="k">if</span> (graphic(800, 600, 32, GXDEBUG) != 0)
+        <span class="k">return</span> (GXRETURN);
+    <span class="k">if</span> (loadimage(<span class="s">L"bild1.bmp"</span>, &amp;bild1) != 0 || loadimage(<span class="s">L"bild2.bmp"</span>, &amp;bild2) != 0)
+        <span class="k">return</span> (GXRETURN);
+
+    <span class="k">while</span> (iswindow())
+    {
+        <span class="c">// keydown: Taste ist gedrückt</span>
+        <span class="c">// keyhit:  Taste wurde neu gedrückt, meldet sich nur einmal</span>
+        statkey();
+        <span class="k">if</span> (keydown(DIK_UP))    y = y - 1;
+        <span class="k">if</span> (keydown(DIK_DOWN))  y = y + 1;
+        <span class="k">if</span> (keydown(DIK_RIGHT)) x = x + 1;
+        <span class="k">if</span> (keydown(DIK_LEFT))  x = x - 1;
+        <span class="k">if</span> (keyhit(DIK_ESCAPE))
+            <span class="k">break</span>;
+
+        cls();
+        drawimage(384, 284, bild1, GXCLIPPING);
+        drawimage(x, y, bild2, GXCLIPPING);
+        flip(GXFLIP_WAIT);
+    }
+
+    <span class="k">return</span> (GXRETURN);
+}</code></pre>
+<h3>4. Kollision und Sound</h3><p>Berühren sich die Bilder, spielt das Programm einen Sound. Der Hintergrund der Bilder ist hier Magenta (255, 0, 255) und wird mit <a href="#colorkey"><code>colorkey()</code></a> durchsichtig.</p><pre><code><span class="p">#include</span> <span class="s">&lt;gidx.h&gt;</span>
+
+<span class="k">int</span> main()
+{
+    LPIMAGE bild1;
+    LPIMAGE bild2;
+    LPSND snd;
+    <span class="k">int</span> x = 384;
+    <span class="k">int</span> y = 50;
+
+    <span class="k">if</span> (graphic(800, 600, 32, GXDEBUG) != 0)
+        <span class="k">return</span> (GXRETURN);
+    <span class="k">if</span> (loadimage(<span class="s">L"bild1.bmp"</span>, &amp;bild1) != 0 || loadimage(<span class="s">L"bild2.bmp"</span>, &amp;bild2) != 0)
+        <span class="k">return</span> (GXRETURN);
+
+    <span class="c">// Magenta wird durchsichtig und zählt auch nicht für die Kollision</span>
+    colorkey(bild1, 255, 0, 255);
+    colorkey(bild2, 255, 0, 255);
+
+    loadsound(<span class="s">L"error.wav"</span>, &amp;snd);
+
+    <span class="c">// Diese Farbe verwendet cls()</span>
+    color(0, 0, 0);
+
+    <span class="k">while</span> (iswindow())
+    {
+        statkey();
+        <span class="k">if</span> (keydown(DIK_UP))    y = y - 1;
+        <span class="k">if</span> (keydown(DIK_DOWN))  y = y + 1;
+        <span class="k">if</span> (keydown(DIK_RIGHT)) x = x + 1;
+        <span class="k">if</span> (keydown(DIK_LEFT))  x = x - 1;
+        <span class="k">if</span> (keyhit(DIK_ESCAPE))
+            <span class="k">break</span>;
+
+        <span class="k">if</span> (collision(x, y, bild2, 1, 384, 284, bild1, 1))
+            play(snd, 0, 0, 0);
+
+        cls();
+        drawimage(384, 284, bild1, GXCOLORKEY | GXCLIPPING);
+        drawimage(x, y, bild2, GXCOLORKEY | GXCLIPPING);
+        flip(GXFLIP_WAIT);
+    }
+
+    <span class="k">return</span> (GXRETURN);
+}</code></pre>
+</section>
+<section id="beispiele">
+<h2>Beispielspiele</h2>
+<p>Im Ordner <code>Beispiele</code> liegen drei fertige Spiele mit Quellcode. Sie werden mitgebaut, wenn du giDX² selbst baust:</p>
+<pre><code>cmake -A Win32 -B build
+cmake --build build --config Release</code></pre>
+<p>Danach hat jedes Spiel einen eigenen Ordner, zum Beispiel <code>build/Release/Snake</code>.</p>
+<table>
+<tr><th scope="row">Snake</th><td>Pfeiltasten: lenken. P: Pause. ESC: beenden.</td></tr>
+<tr><th scope="row">DetriZ</th><td>Links und rechts: schieben. Hoch oder Leertaste: drehen. Runter: schneller. P: Pause. ESC: beenden.</td></tr>
+<tr><th scope="row">THB</th><td>Pfeiltasten: fliegen. Q: schießen. Leertaste: Bombe. ESC: beenden. Im Titelbild wechselt F2 ins Vollbild und F1 zurück. Gegner und Level stehen in Textdateien.</td></tr>
+</table>
+</section>
+
+<section id="gruppe-allgemein"><h2>Allgemein</h2><article id="graphic"><h3>graphic</h3><pre><code><span class="k">int</span> graphic(<span class="k">int</span> x, <span class="k">int</span> y, <span class="k">int</span> bpp, <span class="k">int</span> mode = 1)</code></pre><p>Startet DirectX mit der gewünschten Auflösung als Fenster oder im Vollbild. Erst danach funktionieren Grafik, Eingabe und Sound. Ein zweiter Aufruf wechselt zwischen Fenster und Vollbild, geladene Bilder bleiben erhalten.</p><table><tr><th scope="row"><code>x, y</code></th><td>Auflösung, zum Beispiel 800 x 600</td></tr><tr><th scope="row"><code>bpp</code></th><td>Farbtiefe 16 oder 32. Gilt nur im Vollbild, ein Fenster übernimmt die Farbtiefe des Desktops.</td></tr><tr><th scope="row"><code>mode</code></th><td><code>GXFULLSCREEN</code> für Vollbild, <code>GXDEBUG</code> für ein Fenster</td></tr></table><p><b>Rückgabe:</b> 0, wenn alles geklappt hat, sonst ein Fehlerwert. Die Liste der Werte steht in <code>gidx.h</code> über der Funktion.</p></article>
+<article id="iswindow"><h3>iswindow</h3><pre><code><span class="k">bool</span> iswindow()</code></pre><p>Sagt, ob das Fenster noch offen ist. Damit läuft die Hauptschleife: <code>while (iswindow())</code>.</p><p><b>Rückgabe:</b> <code>true</code>, solange das Fenster offen ist. <code>false</code>, sobald es geschlossen wurde.</p></article>
+<article id="apptitle"><h3>apptitle</h3><pre><code><span class="k">int</span> apptitle(<span class="k">const</span> <span class="k">wchar_t</span>* text)</code></pre><p>Ändert den Titel des Fensters.</p><table><tr><th scope="row"><code>text</code></th><td>Neuer Titel</td></tr></table><p><b>Rückgabe:</b> Ungleich 0, wenn es geklappt hat.</p></article>
+<article id="gethwnd"><h3>gethwnd</h3><pre><code>HWND gethwnd()</code></pre><p>Gibt das Windows-Handle des Fensters zurück.</p><p><b>Rückgabe:</b> Handle des Fensters.</p></article>
+</section>
+<section id="gruppe-bilder"><h2>Bilder</h2><article id="loadimage"><h3>loadimage</h3><pre><code><span class="k">int</span> loadimage(<span class="k">const</span> <span class="k">wchar_t</span>* filename, LPLPIMAGE lplpimg, <span class="k">int</span> operate = GXVIDEOMEMORY)</code></pre><p>Lädt ein Bild im BMP-Format.</p><table><tr><th scope="row"><code>filename</code></th><td>Name der Datei</td></tr><tr><th scope="row"><code>lplpimg</code></th><td>Hier landet der Zeiger auf das Bild</td></tr><tr><th scope="row"><code>operate</code></th><td>Wo das Bild liegt, siehe <a href="#speicher">Speicherort</a>.</td></tr></table><p><b>Rückgabe:</b> 0, wenn alles geklappt hat. 1: Datei nicht gefunden oder kein BMP. 2: Kein Speicher für das Bild.</p></article>
+<article id="loadanimimage"><h3>loadanimimage</h3><pre><code><span class="k">int</span> loadanimimage(<span class="k">const</span> <span class="k">wchar_t</span>* filename, LPLPIMAGE lplpimg, <span class="k">int</span> width, <span class="k">int</span> height, <span class="k">int</span> frame, <span class="k">int</span> operate = GXVIDEOMEMORY)</code></pre><p>Lädt einen Bildstreifen für eine Animation. Die Einzelbilder liegen nebeneinander und dann zeilenweise untereinander. Gezeichnet wird mit <a href="#drawanimimage"><code>drawanimimage()</code></a>.</p><table><tr><th scope="row"><code>filename</code></th><td>Name der Datei</td></tr><tr><th scope="row"><code>lplpimg</code></th><td>Hier landet der Zeiger auf das Bild</td></tr><tr><th scope="row"><code>width, height</code></th><td>Größe eines Einzelbildes</td></tr><tr><th scope="row"><code>frame</code></th><td>Anzahl der Einzelbilder</td></tr><tr><th scope="row"><code>operate</code></th><td>Wo das Bild liegt, siehe <a href="#speicher">Speicherort</a>.</td></tr></table><p><b>Rückgabe:</b> Wie <a href="#loadimage"><code>loadimage()</code></a>. Zusätzlich 3: Größe oder Anzahl der Einzelbilder passt nicht zum Bild.</p></article>
+<article id="createimage"><h3>createimage</h3><pre><code><span class="k">int</span> createimage(LPLPIMAGE lplpimg, <span class="k">int</span> x, <span class="k">int</span> y, <span class="k">int</span> mem = GXVIDEOMEMORY)</code></pre><p>Legt ein leeres Bild an. Füllen lässt es sich mit <a href="#copyrect"><code>copyrect()</code></a> oder <a href="#setpixel"><code>setpixel()</code></a>.</p><table><tr><th scope="row"><code>lplpimg</code></th><td>Hier landet der Zeiger auf das Bild</td></tr><tr><th scope="row"><code>x, y</code></th><td>Größe in Pixeln</td></tr><tr><th scope="row"><code>mem</code></th><td>Wo das Bild liegt, siehe <a href="#speicher">Speicherort</a>.</td></tr></table><p><b>Rückgabe:</b> 0, wenn alles geklappt hat, sonst ein Fehlerwert.</p><p class="note"><b>Hinweis:</b> Mit <a href="#setpixel"><code>setpixel()</code></a> gezeichnete Inhalte gehen verloren, wenn das Fenster minimiert oder die Auflösung gewechselt wird.</p></article>
+<article id="copyimage"><h3>copyimage</h3><pre><code>LPIMAGE copyimage(LPIMAGE source, <span class="k">int</span> mode = GXVIDEOMEMORY)</code></pre><p>Erstellt eine Kopie eines Bildes. Ein Colorkey wird nicht übernommen.</p><table><tr><th scope="row"><code>source</code></th><td>Quellbild</td></tr><tr><th scope="row"><code>mode</code></th><td>Wo das Bild liegt, siehe <a href="#speicher">Speicherort</a>.</td></tr></table><p><b>Rückgabe:</b> Zeiger auf das neue Bild.</p></article>
+<article id="copyrect"><h3>copyrect</h3><pre><code><span class="k">int</span> copyrect(<span class="k">int</span> x, <span class="k">int</span> y, <span class="k">int</span> width, <span class="k">int</span> height, <span class="k">int</span> x2, <span class="k">int</span> y2, LPIMAGE source, LPIMAGE dest)</code></pre><p>Kopiert einen Bereich aus einem Bild in ein anderes.</p><table><tr><th scope="row"><code>x, y</code></th><td>Position im Quellbild</td></tr><tr><th scope="row"><code>width, height</code></th><td>Größe des Bereichs</td></tr><tr><th scope="row"><code>x2, y2</code></th><td>Position im Zielbild</td></tr><tr><th scope="row"><code>source</code></th><td>Quellbild</td></tr><tr><th scope="row"><code>dest</code></th><td>Zielbild</td></tr></table><p><b>Rückgabe:</b> 0, wenn alles geklappt hat, sonst ein Fehlerwert.</p></article>
+<article id="freeimage"><h3>freeimage</h3><pre><code><span class="k">void</span> freeimage(LPIMAGE lpimg)</code></pre><p>Gibt ein Bild frei. Das ist nicht unbedingt nötig, am Programmende räumt giDX² selbst auf.</p><table><tr><th scope="row"><code>lpimg</code></th><td>Das Bild. Der Zeiger ist danach ungültig.</td></tr></table></article>
+<article id="imagewidth"><h3>imagewidth</h3><pre><code><span class="k">int</span> imagewidth(LPIMAGE img)</code></pre><p>Gibt die Breite des ganzen Bildes in Pixeln zurück. Der alte Name <code>imagewidht</code> funktioniert weiterhin.</p><table><tr><th scope="row"><code>img</code></th><td>Das Bild</td></tr></table><p><b>Rückgabe:</b> Breite in Pixeln.</p></article>
+<article id="imageheight"><h3>imageheight</h3><pre><code><span class="k">int</span> imageheight(LPIMAGE img)</code></pre><p>Gibt die Höhe des ganzen Bildes in Pixeln zurück.</p><table><tr><th scope="row"><code>img</code></th><td>Das Bild</td></tr></table><p><b>Rückgabe:</b> Höhe in Pixeln.</p></article>
+<article id="getmode"><h3>getmode</h3><pre><code><span class="k">int</span> getmode(LPIMAGE lpimg)</code></pre><p>Ermittelt das Farbformat eines Bildes.</p><table><tr><th scope="row"><code>lpimg</code></th><td>Das Bild</td></tr></table><p><b>Rückgabe:</b> <code>GXRGB555</code>, <code>GXRGB565</code> oder <code>GXRGB16</code> bei 16 Bit, <code>GXRGB24</code> bei 24 Bit, <code>GXRGB32</code> bei 32 Bit.</p></article>
+</section>
+<section id="gruppe-zeichnen"><h2>Zeichnen</h2><article id="cls"><h3>cls</h3><pre><code><span class="k">int</span> cls()</code></pre><p>Füllt den Backbuffer mit der Farbe von <a href="#color"><code>color()</code></a>.</p><p><b>Rückgabe:</b> 0, wenn alles geklappt hat, sonst ein Fehlerwert.</p></article>
+<article id="flip"><h3>flip</h3><pre><code><span class="k">int</span> flip(<span class="k">int</span> flag)</code></pre><p>Bringt das fertig gezeichnete Bild auf den Monitor. Ist das Fenster minimiert, wartet die Funktion und lädt danach die Bilder neu.</p><table><tr><th scope="row"><code>flag</code></th><td><code>GXFLIP_WAIT</code> wartet auf den Monitor, <code>GXFLIP_NOVSYNC</code> zeigt das Bild sofort. Der Unterschied gilt nur im Vollbild.</td></tr></table><p><b>Rückgabe:</b> 0, wenn alles geklappt hat, sonst ein Fehlerwert.</p></article>
+<article id="drawimage"><h3>drawimage</h3><pre><code><span class="k">int</span> drawimage(<span class="k">int</span> x, <span class="k">int</span> y, LPIMAGE img, <span class="k">int</span> flag, <span class="k">unsigned</span> <span class="k">char</span> alpha = 255)</code></pre><p>Zeichnet ein ganzes Bild. Ohne <code>GXCLIPPING</code> wird ein Bild, das über den Rand ragt, gar nicht gezeichnet. Texturen schneidet DirectX immer selbst ab.</p><table><tr><th scope="row"><code>x, y</code></th><td>Position der linken oberen Ecke</td></tr><tr><th scope="row"><code>img</code></th><td>Das Bild</td></tr><tr><th scope="row"><code>flag</code></th><td><code>GXCLIPPING</code> schneidet das Bild am Bildschirmrand ab, <code>GXCOLORKEY</code> lässt die Farbe von <a href="#colorkey"><code>colorkey()</code></a> weg. <code>GXADD</code> addiert die Farben, so leuchten Feuer und Licht, und Schwarz bleibt unsichtbar. Das geht nur bei Texturen. Alles lässt sich mit <code>|</code> verbinden.</td></tr><tr><th scope="row"><code>alpha</code></th><td>Deckkraft von 0 (unsichtbar) bis 255 (voll). Wirkt nur bei Bildern, die mit <code>GXTEXTURE</code> geladen wurden.</td></tr></table><p><b>Rückgabe:</b> 0, wenn alles geklappt hat, sonst ein Fehlerwert.</p></article>
+<article id="drawanimimage"><h3>drawanimimage</h3><pre><code><span class="k">int</span> drawanimimage(<span class="k">int</span> x, <span class="k">int</span> y, LPIMAGE img, <span class="k">unsigned</span> <span class="k">int</span> frame, <span class="k">int</span> flag = GXCOLORKEY | GXCLIPPING, <span class="k">unsigned</span> <span class="k">char</span> alpha = 255)</code></pre><p>Zeichnet ein Einzelbild aus einem Bildstreifen, der mit <a href="#loadanimimage"><code>loadanimimage()</code></a> geladen wurde.</p><table><tr><th scope="row"><code>x, y</code></th><td>Position der linken oberen Ecke</td></tr><tr><th scope="row"><code>img</code></th><td>Der Bildstreifen</td></tr><tr><th scope="row"><code>frame</code></th><td>Nummer des Einzelbildes, das erste ist 1</td></tr><tr><th scope="row"><code>flag</code></th><td><code>GXCLIPPING</code> schneidet das Bild am Bildschirmrand ab, <code>GXCOLORKEY</code> lässt die Farbe von <a href="#colorkey"><code>colorkey()</code></a> weg. <code>GXADD</code> addiert die Farben, so leuchten Feuer und Licht, und Schwarz bleibt unsichtbar. Das geht nur bei Texturen. Alles lässt sich mit <code>|</code> verbinden.</td></tr><tr><th scope="row"><code>alpha</code></th><td>Deckkraft von 0 (unsichtbar) bis 255 (voll). Wirkt nur bei Bildern, die mit <code>GXTEXTURE</code> geladen wurden.</td></tr></table><p><b>Rückgabe:</b> X-Position des Einzelbildes im Bildstreifen. Das ist kein Fehlerwert.</p></article>
+<article id="drawrect"><h3>drawrect</h3><pre><code><span class="k">int</span> drawrect(<span class="k">int</span> x, <span class="k">int</span> y, LPIMAGE img, <span class="k">int</span> sx, <span class="k">int</span> sy, <span class="k">int</span> width, <span class="k">int</span> height, <span class="k">int</span> flag = GXCOLORKEY | GXCLIPPING, <span class="k">unsigned</span> <span class="k">char</span> alpha = 255)</code></pre><p>Zeichnet einen Ausschnitt aus einem Bild.</p><table><tr><th scope="row"><code>x, y</code></th><td>Position auf dem Bildschirm</td></tr><tr><th scope="row"><code>img</code></th><td>Das Bild</td></tr><tr><th scope="row"><code>sx, sy</code></th><td>Position des Ausschnitts im Bild</td></tr><tr><th scope="row"><code>width, height</code></th><td>Größe des Ausschnitts</td></tr><tr><th scope="row"><code>flag</code></th><td><code>GXCLIPPING</code> schneidet das Bild am Bildschirmrand ab, <code>GXCOLORKEY</code> lässt die Farbe von <a href="#colorkey"><code>colorkey()</code></a> weg. <code>GXADD</code> addiert die Farben, so leuchten Feuer und Licht, und Schwarz bleibt unsichtbar. Das geht nur bei Texturen. Alles lässt sich mit <code>|</code> verbinden.</td></tr><tr><th scope="row"><code>alpha</code></th><td>Deckkraft von 0 (unsichtbar) bis 255 (voll). Wirkt nur bei Bildern, die mit <code>GXTEXTURE</code> geladen wurden.</td></tr></table><p><b>Rückgabe:</b> 0, wenn alles geklappt hat, sonst ein Fehlerwert.</p></article>
+<article id="colorkey"><h3>colorkey</h3><pre><code><span class="k">void</span> colorkey(LPIMAGE img, <span class="k">unsigned</span> <span class="k">int</span> r, <span class="k">unsigned</span> <span class="k">int</span> g, <span class="k">unsigned</span> <span class="k">int</span> b)</code></pre><p>Legt fest, welche Farbe durchsichtig ist. Aus ihr entsteht auch die Maske für <a href="#collision"><code>collision()</code></a>.</p><table><tr><th scope="row"><code>img</code></th><td>Das Bild</td></tr><tr><th scope="row"><code>r, g, b</code></th><td>Rot, Grün und Blau von 0 bis 255</td></tr></table><p class="note"><b>Hinweis:</b> Wird das Bild danach verändert, <a href="#colorkey"><code>colorkey()</code></a> noch einmal aufrufen. Sonst passt die Kollision nicht mehr.</p></article>
+<article id="color"><h3>color</h3><pre><code><span class="k">unsigned</span> <span class="k">long</span> color(<span class="k">int</span> r, <span class="k">int</span> g, <span class="k">int</span> b)</code></pre><p>Setzt die Farbe für <a href="#cls"><code>cls()</code></a> und <a href="#setpixel"><code>setpixel()</code></a>.</p><table><tr><th scope="row"><code>r, g, b</code></th><td>Rot, Grün und Blau von 0 bis 255</td></tr></table><p><b>Rückgabe:</b> Der Farbwert, wie ihn auch <a href="#getpixel"><code>getpixel()</code></a> liefert.</p></article>
+</section>
+<section id="gruppe-text"><h2>Text</h2><article id="print"><h3>print</h3><pre><code><span class="k">void</span> print(<span class="k">int</span> x, <span class="k">int</span> y, <span class="k">const</span> <span class="k">wchar_t</span>* text)</code></pre><p>Schreibt einen Text in den Backbuffer.</p><table><tr><th scope="row"><code>x, y</code></th><td>Position</td></tr><tr><th scope="row"><code>text</code></th><td>Der Text</td></tr></table></article>
+<article id="createfont"><h3>createfont</h3><pre><code>HFONT createfont(<span class="k">int</span> x, <span class="k">int</span> y, <span class="k">int</span> fnWeight, <span class="k">const</span> <span class="k">wchar_t</span>* face)</code></pre><p>Erstellt eine Schrift. giDX² gibt sie am Programmende selbst frei.</p><table><tr><th scope="row"><code>x</code></th><td>Höhe der Schrift, 0 für den Standardwert</td></tr><tr><th scope="row"><code>y</code></th><td>Breite der Zeichen, 0 für die passende Breite</td></tr><tr><th scope="row"><code>fnWeight</code></th><td>Stärke, zum Beispiel <code>GXNORMAL</code> oder <code>GXBOLD</code>. Alle Werte stehen in <code>gidx.h</code>.</td></tr><tr><th scope="row"><code>face</code></th><td>Name der Schrift, zum Beispiel <code>L"Arial"</code></td></tr></table><p><b>Rückgabe:</b> Die Schrift für <a href="#setfont"><code>setfont()</code></a>.</p><p class="note"><b>Hinweis:</b> Trotz der Namen <code>x</code> und <code>y</code> kommt zuerst die Höhe und dann die Breite.</p></article>
+<article id="setfont"><h3>setfont</h3><pre><code><span class="k">void</span> setfont(HFONT font)</code></pre><p>Wählt die Schrift für <a href="#print"><code>print()</code></a>.</p><table><tr><th scope="row"><code>font</code></th><td>Eine Schrift von <a href="#createfont"><code>createfont()</code></a></td></tr></table></article>
+<article id="fontcolor"><h3>fontcolor</h3><pre><code><span class="k">void</span> fontcolor(<span class="k">int</span> r, <span class="k">int</span> g, <span class="k">int</span> b)</code></pre><p>Setzt die Textfarbe.</p><table><tr><th scope="row"><code>r, g, b</code></th><td>Rot, Grün und Blau von 0 bis 255</td></tr></table></article>
+</section>
+<section id="gruppe-einzelne-pixel"><h2>Einzelne Pixel</h2><article id="getbackbuffer"><h3>getbackbuffer</h3><pre><code><span class="k">void</span> getbackbuffer(LPLPIMAGE lplpimg)</code></pre><p>Liefert den Backbuffer als Bild, um darin Pixel zu lesen oder zu setzen.</p><table><tr><th scope="row"><code>lplpimg</code></th><td>Hier landet der Zeiger auf das Bild</td></tr></table></article>
+<article id="lockbuffer"><h3>lockbuffer</h3><pre><code><span class="k">int</span> lockbuffer(LPIMAGE img)</code></pre><p>Sperrt ein Bild für <a href="#setpixel"><code>setpixel()</code></a> und <a href="#getpixel"><code>getpixel()</code></a>. Danach immer <a href="#unlockbuffer"><code>unlockbuffer()</code></a> aufrufen, vorher lässt es sich nicht zeichnen.</p><table><tr><th scope="row"><code>img</code></th><td>Das Bild</td></tr></table><p><b>Rückgabe:</b> 0, wenn alles geklappt hat, sonst ein Fehlerwert.</p></article>
+<article id="unlockbuffer"><h3>unlockbuffer</h3><pre><code><span class="k">int</span> unlockbuffer(LPIMAGE img)</code></pre><p>Gibt ein Bild nach <a href="#lockbuffer"><code>lockbuffer()</code></a> wieder frei.</p><table><tr><th scope="row"><code>img</code></th><td>Das Bild</td></tr></table><p><b>Rückgabe:</b> 0, wenn alles geklappt hat, sonst ein Fehlerwert.</p></article>
+<article id="setpixel"><h3>setpixel</h3><pre><code><span class="k">void</span> setpixel(<span class="k">int</span> x, <span class="k">int</span> y)</code></pre><p>Setzt einen Pixel in der Farbe von <a href="#color"><code>color()</code></a>. Außerhalb des Bildes passiert nichts.</p><table><tr><th scope="row"><code>x, y</code></th><td>Position im gesperrten Bild</td></tr></table></article>
+<article id="getpixel"><h3>getpixel</h3><pre><code><span class="k">unsigned</span> <span class="k">long</span> getpixel(<span class="k">int</span> x, <span class="k">int</span> y)</code></pre><p>Liest den Farbwert eines Pixels.</p><table><tr><th scope="row"><code>x, y</code></th><td>Position im gesperrten Bild</td></tr></table><p><b>Rückgabe:</b> Farbwert, außerhalb des Bildes 0.</p></article>
+<article id="getred"><h3>getred</h3><pre><code><span class="k">int</span> getred(<span class="k">unsigned</span> <span class="k">long</span> rgb)</code></pre><p>Gibt den Rotanteil eines Farbwertes zurück.</p><table><tr><th scope="row"><code>rgb</code></th><td>Farbwert von <a href="#getpixel"><code>getpixel()</code></a> oder <a href="#color"><code>color()</code></a></td></tr></table><p><b>Rückgabe:</b> 0 bis 255.</p></article>
+<article id="getgreen"><h3>getgreen</h3><pre><code><span class="k">int</span> getgreen(<span class="k">unsigned</span> <span class="k">long</span> rgb)</code></pre><p>Gibt den Grünanteil eines Farbwertes zurück.</p><table><tr><th scope="row"><code>rgb</code></th><td>Farbwert von <a href="#getpixel"><code>getpixel()</code></a> oder <a href="#color"><code>color()</code></a></td></tr></table><p><b>Rückgabe:</b> 0 bis 255.</p></article>
+<article id="getblue"><h3>getblue</h3><pre><code><span class="k">int</span> getblue(<span class="k">unsigned</span> <span class="k">long</span> rgb)</code></pre><p>Gibt den Blauanteil eines Farbwertes zurück.</p><table><tr><th scope="row"><code>rgb</code></th><td>Farbwert von <a href="#getpixel"><code>getpixel()</code></a> oder <a href="#color"><code>color()</code></a></td></tr></table><p><b>Rückgabe:</b> 0 bis 255.</p></article>
+</section>
+<section id="gruppe-kollision"><h2>Kollision</h2><article id="collision"><h3>collision</h3><pre><code><span class="k">bool</span> collision(<span class="k">int</span> x1, <span class="k">int</span> y1, LPIMAGE img1, <span class="k">int</span> frame1, <span class="k">int</span> x2, <span class="k">int</span> y2, LPIMAGE img2, <span class="k">int</span> frame2)</code></pre><p>Prüft pixelgenau, ob sich zwei Bilder berühren. Durchsichtig sind nur Pixel in der Farbe von <a href="#colorkey"><code>colorkey()</code></a>. Ein Bild ohne Colorkey zählt als volles Rechteck.</p><table><tr><th scope="row"><code>x1, y1</code></th><td>Position des ersten Bildes</td></tr><tr><th scope="row"><code>img1</code></th><td>Das erste Bild</td></tr><tr><th scope="row"><code>frame1</code></th><td>Nummer des Einzelbildes, ohne Animation 1</td></tr><tr><th scope="row"><code>x2, y2</code></th><td>Position des zweiten Bildes</td></tr><tr><th scope="row"><code>img2</code></th><td>Das zweite Bild</td></tr><tr><th scope="row"><code>frame2</code></th><td>Nummer des Einzelbildes, ohne Animation 1</td></tr></table><p><b>Rückgabe:</b> <code>true</code>, wenn sich die Bilder berühren.</p></article>
+<article id="collisionrect"><h3>collisionrect</h3><pre><code><span class="k">bool</span> collisionrect(<span class="k">int</span> x1, <span class="k">int</span> y1, LPIMAGE img1, <span class="k">int</span> x2, <span class="k">int</span> y2, LPIMAGE img2)</code></pre><p>Prüft nur die Rechtecke der Bilder. Das ist schneller, aber nicht pixelgenau.</p><table><tr><th scope="row"><code>x1, y1</code></th><td>Position des ersten Bildes</td></tr><tr><th scope="row"><code>img1</code></th><td>Das erste Bild</td></tr><tr><th scope="row"><code>x2, y2</code></th><td>Position des zweiten Bildes</td></tr><tr><th scope="row"><code>img2</code></th><td>Das zweite Bild</td></tr></table><p><b>Rückgabe:</b> <code>true</code>, wenn sich die Rechtecke überschneiden.</p></article>
+</section>
+<section id="gruppe-eingabe"><h2>Eingabe</h2><article id="statkey"><h3>statkey</h3><pre><code><span class="k">bool</span> statkey()</code></pre><p>Liest die Tastatur. Einmal pro Durchlauf aufrufen, bevor <a href="#keydown"><code>keydown()</code></a> oder <a href="#keyhit"><code>keyhit()</code></a> abgefragt werden.</p><p><b>Rückgabe:</b> <code>false</code>, wenn die Tastatur nicht gelesen werden konnte, zum Beispiel weil das Fenster nicht aktiv ist.</p></article>
+<article id="keydown"><h3>keydown</h3><pre><code><span class="k">bool</span> keydown(<span class="k">int</span> key)</code></pre><p>Sagt, ob eine Taste gerade gedrückt ist.</p><table><tr><th scope="row"><code>key</code></th><td>Taste, zum Beispiel <code>DIK_UP</code>, <code>DIK_SPACE</code> oder <code>DIK_A</code></td></tr></table><p><b>Rückgabe:</b> <code>true</code>, solange die Taste gedrückt ist.</p></article>
+<article id="keyhit"><h3>keyhit</h3><pre><code><span class="k">bool</span> keyhit(<span class="k">int</span> key)</code></pre><p>Meldet jeden Tastendruck genau einmal, auch wenn die Taste gehalten wird.</p><table><tr><th scope="row"><code>key</code></th><td>Taste, zum Beispiel <code>DIK_ESCAPE</code></td></tr></table><p><b>Rückgabe:</b> <code>true</code> beim ersten Abfragen nach dem Drücken.</p></article>
+<article id="waitkey"><h3>waitkey</h3><pre><code><span class="k">bool</span> waitkey()</code></pre><p>Wartet, bis eine Taste neu gedrückt wird. ESC zählt dabei nicht.</p><p><b>Rückgabe:</b> <code>true</code> nach einem Tastendruck, <code>false</code>, wenn das Fenster geschlossen wurde.</p></article>
+<article id="statmouse"><h3>statmouse</h3><pre><code><span class="k">bool</span> statmouse()</code></pre><p>Liest die Maus. Einmal pro Durchlauf aufrufen, bevor Position oder Tasten abgefragt werden.</p><p><b>Rückgabe:</b> <code>false</code>, wenn die Maus nicht gelesen werden konnte.</p><p class="note"><b>Hinweis:</b> Im Vollbild ist der Mauszeiger unsichtbar, im Fenster ist er zu sehen.</p></article>
+<article id="getmousex"><h3>getmousex</h3><pre><code><span class="k">int</span> getmousex()</code></pre><p>Gibt die waagrechte Position der Maus zurück.</p><p><b>Rückgabe:</b> Pixel ab dem linken Rand. Im Fenstermodus kann der Wert außerhalb des Fensters liegen.</p></article>
+<article id="getmousey"><h3>getmousey</h3><pre><code><span class="k">int</span> getmousey()</code></pre><p>Gibt die senkrechte Position der Maus zurück.</p><p><b>Rückgabe:</b> Pixel ab dem oberen Rand. Im Fenstermodus kann der Wert außerhalb des Fensters liegen.</p></article>
+<article id="mousedown"><h3>mousedown</h3><pre><code><span class="k">bool</span> mousedown(<span class="k">int</span> button)</code></pre><p>Sagt, ob eine Maustaste gedrückt ist.</p><table><tr><th scope="row"><code>button</code></th><td>0 für links, 1 für rechts</td></tr></table><p><b>Rückgabe:</b> <code>true</code>, solange die Taste gedrückt ist.</p></article>
+</section>
+<section id="gruppe-sound"><h2>Sound</h2><article id="loadsound"><h3>loadsound</h3><pre><code><span class="k">int</span> loadsound(<span class="k">const</span> <span class="k">wchar_t</span>* filename, LPSND* lpsnd)</code></pre><p>Lädt einen Sound im WAV-Format.</p><table><tr><th scope="row"><code>filename</code></th><td>Name der Datei</td></tr><tr><th scope="row"><code>lpsnd</code></th><td>Hier landet der Zeiger auf den Sound</td></tr></table><p><b>Rückgabe:</b> 0, wenn alles geklappt hat. 1: Datei fehlt oder ist kein WAV. 2: Keine Soundkarte oder Format nicht unterstützt. 3 und 4: Fehler beim Kopieren.</p><p class="note"><b>Hinweis:</b> Die anderen Sound-Befehle dürfen auch nach einem Fehler aufgerufen werden. Es ist dann nur nichts zu hören.</p></article>
+<article id="play"><h3>play</h3><pre><code><span class="k">void</span> play(LPSND lpsnd, <span class="k">long</span> pan, <span class="k">long</span> vol, <span class="k">long</span> loop)</code></pre><p>Spielt einen Sound ab.</p><table><tr><th scope="row"><code>lpsnd</code></th><td>Der Sound</td></tr><tr><th scope="row"><code>pan</code></th><td>Links/Rechts von -10000 bis 10000, 0 ist die Mitte</td></tr><tr><th scope="row"><code>vol</code></th><td>Lautstärke von -10000 (stumm) bis 0 (volle Lautstärke)</td></tr><tr><th scope="row"><code>loop</code></th><td>0 spielt einmal, 1 wiederholt den Sound</td></tr></table></article>
+<article id="stop"><h3>stop</h3><pre><code><span class="k">void</span> stop(LPSND lpsnd, <span class="k">bool</span> reset)</code></pre><p>Hält einen Sound an.</p><table><tr><th scope="row"><code>lpsnd</code></th><td>Der Sound</td></tr><tr><th scope="row"><code>reset</code></th><td><code>true</code>: beim nächsten <a href="#play"><code>play()</code></a> von vorne beginnen</td></tr></table></article>
+<article id="balance"><h3>balance</h3><pre><code><span class="k">void</span> balance(LPSND lpsnd, <span class="k">long</span> pan)</code></pre><p>Ändert Links/Rechts, auch während der Sound läuft.</p><table><tr><th scope="row"><code>lpsnd</code></th><td>Der Sound</td></tr><tr><th scope="row"><code>pan</code></th><td>-10000 (links) bis 10000 (rechts)</td></tr></table></article>
+<article id="frequency"><h3>frequency</h3><pre><code><span class="k">void</span> frequency(LPSND lpsnd, <span class="k">long</span> freq)</code></pre><p>Ändert die Abspielgeschwindigkeit und damit die Tonhöhe.</p><table><tr><th scope="row"><code>lpsnd</code></th><td>Der Sound</td></tr><tr><th scope="row"><code>freq</code></th><td>Frequenz in Hertz, 0 für die ursprüngliche</td></tr></table></article>
+<article id="freesound"><h3>freesound</h3><pre><code><span class="k">void</span> freesound(LPSND lpsnd)</code></pre><p>Gibt einen Sound frei. Am Programmende räumt giDX² selbst auf.</p><table><tr><th scope="row"><code>lpsnd</code></th><td>Der Sound. Der Zeiger ist danach ungültig.</td></tr></table></article>
+</section>
+
+<section id="lizenz"><h2>Lizenz und Hinweis</h2>
+<p>giDX² steht unter der Mozilla Public License 2.0. Das gilt nur für die Engine. Die Beispielspiele samt Grafik und Sound gehören nicht dazu, dort sind alle Rechte vorbehalten. Der Lizenztext liegt in der Datei <code>LICENSE</code>.</p>
+<p>giDX² ist ein Hobbyprojekt und erhebt keinen Anspruch auf Professionalität oder Vollständigkeit. Für Schäden, die aus der Verwendung entstehen, wird keine Haftung übernommen.</p></section>
+</main>
+<script>
+document.querySelector('.lang a').addEventListener('click', function () {
+    var id = '';
+    document.querySelectorAll('main [id]').forEach(function (e) {
+        if (e.getBoundingClientRect().top < 60) id = e.id;
+    });
+    this.hash = id;
+});
+</script>
+</body>
+</html>

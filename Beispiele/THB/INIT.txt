@@ -1,0 +1,2 @@
+start   = LVL_DATA/STAGE1.txt;
+objects = OBJ_DATA/OBJ.txt;

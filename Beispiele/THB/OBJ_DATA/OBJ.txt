@@ -1,0 +1,6 @@
+object = OBJ_DATA/FIRSTATTACK.txt;
+object = OBJ_DATA/SECONDATTACK.txt;
+object = OBJ_DATA/THIRDATTACK.txt
+object = OBJ_DATA/FOURTHATTACK.txt;
+object = OBJ_DATA/FIFTHATTACK.txt;
+object = OBJ_DATA/END.txt;

@@ -1,0 +1,35 @@
+entity
+	name       = third;
+	filename   = GFX_DATA/typ_2.bmp;
+	width      = 107;
+	height     = 80;
+	frame      = 10;
+	shield     = 4;
+	alignment  = false;
+	type       = normal;	
+end
+arm
+	filename   = GFX_DATA/temp.bmp;
+	x          = 0;
+	y          = 0;	
+	width      = 32;
+	height     = 32;
+	frame      = 72;
+	time       = 1000;
+	bullets    = 2;
+	angle      = 0;
+	alignment  = type_b;
+end
+command
+	anion = 1,50;
+	move = 100,200,4;
+	fire = 1,1,0,7;	
+	move = 50,400,4;
+	move = 0,0,1;
+	fire = 1,1,0,7;		
+	cw   = 300,80,10;
+	move = 0,0,1;
+	ccw  = 1300,-90,10;
+	move = 100,-500,7;	
+	deleted
+end

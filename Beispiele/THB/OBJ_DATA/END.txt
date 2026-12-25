@@ -1,0 +1,87 @@
+entity
+	name       = end;
+	filename   = GFX_DATA/typ_2.bmp;
+	width      = 107;
+	height     = 80;
+	frame      = 10;
+	shield     = 50;
+	alignment  = false;
+	type       = boss;
+end
+arm
+	filename   = GFX_DATA/spark.bmp;
+	x          = 0;
+	y          = 0;	
+	width      = 32;
+	height     = 32;
+	frame      = 1;
+	time       = 250;
+	bullets    = 5;
+	angle      = 335;
+	alignment  = type_b;
+end
+arm
+	filename   = GFX_DATA/spark.bmp;
+	x          = 0;
+	y          = 0;	
+	width      = 32;
+	height     = 32;
+	frame      = 1;
+	time       = 250;
+	bullets    = 5;
+	angle      = 0;
+	alignment  = type_b;
+end
+arm
+	filename   = GFX_DATA/spark.bmp;
+	x          = 0;
+	y          = 0;	
+	width      = 32;
+	height     = 32;
+	frame      = 1;
+	time       = 250;
+	bullets    = 5;
+	angle      = 340;
+	alignment  = type_b;
+end
+arm
+	filename   = GFX_DATA/spark.bmp;
+	x          = 0;
+	y          = 0;	
+	width      = 32;
+	height     = 32;
+	frame      = 1;
+	time       = 250;
+	bullets    = 5;
+	angle      = 5;
+	alignment  = type_b;
+end
+arm
+	filename   = GFX_DATA/spark.bmp;
+	x          = 0;
+	y          = 0;	
+	width      = 32;
+	height     = 32;
+	frame      = 1;
+	time       = 150;
+	bullets    = 10;
+	angle      = 0;
+	alignment  = standard;
+end
+command
+	anion = 1,75;
+	move = 0,50,1;
+	move = 0,100,1;
+	fire = 1,2,5,9;
+	fire = 3,4,-5,9;
+	move = 0,0,1;
+	move = 150,0,2;
+	fire = 5,5,0,12;
+	move = -150,0,2;
+	fire = 1,2,5,9;	
+	fire = 3,4,-5,9;
+	move = 0,-100,1;
+	fire = 5,5,0,12;
+	goto = 3;	
+	deleted
+end

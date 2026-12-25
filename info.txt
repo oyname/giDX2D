@@ -1,0 +1,22 @@
+				      _ _______   __ ___  
+				     (_)  _  \ \ / /(__ \
+				 ____| | | | |\ V /  / _/
+				/  _ | | | | |/   \ (____).4
+			        | (_|| | |/ // /^\ \
+			        \__, |_|___// / [e]engine
+			         __/ |             
+				|___/  
+				
+---------------------------------------------------------------------------------------
+
+Lizenz: Mozilla Public License 2.0, siehe LICENSE.
+Für eventuelle Schäden die sich aus der Verwendung der hier angebotenen Software ergeben 
+wird keinerlei Haftung meinerseits übernommen. Die hier angebotene Software erhebt 
+keinen Anspruch auf Professionalität oder Vollständigkeit. 
+
+License: Mozilla Public License 2.0, see LICENSE.
+
+
+-Visual Studio 2022 mit Windows SDK (C++17)
+-32-Bit (Win32)
+---------------------------------------------------------------------------------------
